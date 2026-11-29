@@ -224,15 +224,17 @@
   };
 
   // Switch computers: tap a hotkey on the computer being left, which hands the monitors and
-  // the mouse over (Mac: F18, Omarchy PC: F19), then select the other Bluetooth profile.
-  // The 200 ms wait lets the hotkey's reports reach the old host before the profile changes.
-  // A computer that is not being left ignores the hotkey: neither binds the other's key.
+  // the mouse over (Mac: Ctrl+Alt+Shift+Cmd+F12, Omarchy PC: Ctrl+Alt+Shift+Super+F11), then
+  // select the other Bluetooth profile. The 200 ms wait lets the hotkey's reports reach the old
+  // host before the profile changes. A computer that is not being left ignores the hotkey:
+  // neither binds the other's. Not F13-F24: this NKRO report stops at Keypad Equal (0x67), so
+  // those keys are never sent (CONFIG_ZMK_HID_KEYBOARD_EXTENDED_REPORT=n).
   kvm_pc: kvm_pc {
     compatible = "zmk,behavior-macro";
     #binding-cells = <0>;
     tap-ms = <30>;
     wait-ms = <200>;
-    bindings = <&kp F18>, <&bt BT_SEL 0>;
+    bindings = <&kp LC(LA(LS(LG(F12))))>, <&bt BT_SEL 0>;
     display-name = "Switch to PC (profile 1)";
   };
 
@@ -241,6 +243,6 @@
     #binding-cells = <0>;
     tap-ms = <30>;
     wait-ms = <200>;
-    bindings = <&kp F19>, <&bt BT_SEL 1>;
+    bindings = <&kp LC(LA(LS(LG(F11))))>, <&bt BT_SEL 1>;
     display-name = "Switch to Mac (profile 2)";
   };
